@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Add New User</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <span class="navbar-text text-white">
+        <strong>Email:</strong> <span sec:authentication="principal.email"></span>
+    </span>
+    <span class="navbar-text text-white ml-4">
+        <strong>Roles:</strong> <span sec:authentication="principal.authorities"></span>
+    </span>
+    <form th:action="@{/admin}" th:object="${newUser}" method="post" class="w-50 mx-auto">
+        <!-- поля формы -->
+    </form>
+</nav>
+
+<div class="container mt-5">
+    <h2 class="mb-4">Add New User</h2>
+    <form th:action="@{/admin}"
+          th:object="${newUser}"
+          method="post"
+          class="w-50 mx-auto">
+        <div class="form-group">
+            <label>First Name</label>
+            <input class="form-control" th:field="*{firstName}" required/>
+            <div th:if="${#fields.hasErrors('firstName')}"
+                 class="text-danger small"
+                 th:errors="*{firstName}"></div>
+        </div>
+        <div class="form-group">
+            <label>Last Name</label>
+            <input class="form-control" th:field="*{lastName}" required/>
+            <div th:if="${#fields.hasErrors('lastName')}"
+                 class="text-danger small"
+                 th:errors="*{lastName}"></div>
+        </div>
+        <div class="form-group">
+            <label>Age</label>
+            <input class="form-control"
+                   type="number"
+                   th:field="*{age}"
+                   min="0"
+                   required/>
+            <div th:if="${#fields.hasErrors('age')}"
+                 class="text-danger small"
+                 th:errors="*{age}"></div>
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email"
+                   class="form-control"
+                   th:field="*{email}"
+                   required
+                   pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                   title="Адрес электронной почты должен содержать символ '@' и быть в формате example@domain.com"/>
+            <div th:if="${#fields.hasErrors('email')}"
+                 class="text-danger small"
+                 th:errors="*{email}"></div>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input class="form-control" type="password" th:field="*{password}" required/>
+            <div th:if="${#fields.hasErrors('password')}"
+                 class="text-danger small"
+                 th:errors="*{password}"></div>
+        </div>
+        <div class="form-group">
+            <label>Roles <span class="text-danger">*</span></label>
+            <div th:each="r : ${allRoles}" class="form-check">
+                <input class="form-check-input"
+                       type="checkbox"
+                       name="selectedRoles"
+                       th:value="${r.name}"/>
+                <label class="form-check-label" th:text="${r.name}"></label>
+            </div>
+
+            <!-- ПОКАЗЫВАЕМ ОШИБКУ ЕСЛИ ФЛАГ В МОДЕЛИ -->
+            <div th:if="${roleError}" class="text-danger small">
+                Выберите хотя бы одну роль
+            </div>
+        </div>
+
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success">Create</button>
+            <a th:href="@{/admin}" class="btn btn-secondary ml-2">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
